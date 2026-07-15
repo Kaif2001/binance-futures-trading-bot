@@ -17,8 +17,9 @@ def get_client():
     Returns None if API keys are not configured.
     """
 
-    api_key = os.getenv("API_KEY")
-    api_secret = os.getenv("API_SECRET")
+    api_key = os.getenv("BINANCE_API_KEY")
+    api_secret = os.getenv("BINANCE_API_SECRET")
+
 
     if not api_key or not api_secret:
         print("API keys not found in .env file.")
