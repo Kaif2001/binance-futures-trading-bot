@@ -4,7 +4,12 @@
 
 This project is a Python-based command-line trading bot developed as part of a Python Developer internship assignment.
 
-The application provides a clean and modular structure for placing MARKET and LIMIT orders on Binance Futures. When API credentials are not configured, the application automatically runs in Simulation Mode, allowing the project to be tested without connecting to Binance.
+The application provides a clean and modular structure for placing MARKET and LIMIT orders on Binance Futures (USDT-M).
+
+The bot supports two modes:
+
+- **Real Binance Futures Testnet/Demo Trading** using API credentials stored in a `.env` file.
+- **Simulation Mode** when API credentials are not available.
 
 ---
 
@@ -15,10 +20,10 @@ The application provides a clean and modular structure for placing MARKET and LI
 - BUY and SELL support
 - Command-line interface using argparse
 - Input validation
-- Logging of requests and responses
+- Logging of API requests and responses
 - Error handling
-- Environment variable support using .env
-- Simulation mode when API credentials are unavailable
+- Environment variable support using `.env`
+- Simulation mode for testing without API credentials
 
 ---
 
@@ -28,18 +33,17 @@ The application provides a clean and modular structure for placing MARKET and LI
 trading_bot/
 │
 ├── bot/
+│   ├── __init__.py
 │   ├── client.py
 │   ├── orders.py
 │   ├── validators.py
-│   ├── logging_config.py
-│   └── __init__.py
+│   └── logging_config.py
 │
 ├── cli.py
 ├── requirements.txt
 ├── README.md
 ├── .env.example
-├── .gitignore
-└── trading.log
+└── .gitignore
 ```
 
 ---
@@ -54,40 +58,38 @@ pip install -r requirements.txt
 
 ---
 
-## Example Commands
+## Configure API Keys
 
-### Market Order
+Create a `.env` file in the project root.
 
-```bash
-python cli.py --symbol BTCUSDT --side BUY --type MARKET --quantity 0.01
-```
+Example:
 
-### Limit Order
-
-```bash
-python cli.py --symbol BTCUSDT --side SELL --type LIMIT --quantity 0.01 --price 60000
+```text
+BINANCE_API_KEY=your_api_key
+BINANCE_API_SECRET=your_api_secret
 ```
 
 ---
 
-## Simulation Mode
+## Example Commands
 
-If API credentials are not configured in the `.env` file, the application automatically runs in Simulation Mode.
+### MARKET Order
 
-This allows users to:
+```bash
+python cli.py --symbol BTCUSDT --side BUY --type MARKET --quantity 0.001
+```
 
-- Test the application
-- Validate inputs
-- Generate logs
-- Verify CLI functionality
+### LIMIT Order
 
-without placing real orders.
+```bash
+python cli.py --symbol BTCUSDT --side SELL --type LIMIT --quantity 0.001 --price 70000
+```
 
 ---
 
 ## Logging
 
-Application logs are stored in:
+Logs are written to:
 
 ```
 trading.log
@@ -95,8 +97,8 @@ trading.log
 
 Each execution records:
 
-- Request details
-- Response details
+- Order Request
+- Order Response
 - Errors (if any)
 
 ---
